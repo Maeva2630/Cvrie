@@ -13,6 +13,7 @@ from collections import Counter
 
 import cv2
 
+
 def resize_image(path):
     image = cv2.imread(path)
 
@@ -26,3 +27,7 @@ def resize_image(path):
     return cv2.resize(cropped, (128, 128))
 
 
+def grayscale_image(path):
+    image = cv2.imread(path)
+
+    return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
