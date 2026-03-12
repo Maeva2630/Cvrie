@@ -29,3 +29,7 @@ def resize_image(path):
 
 def grayscale_image(image):
     return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+
+def normalize_image(image):
+    return image / 255.0
