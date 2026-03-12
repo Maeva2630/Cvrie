@@ -33,3 +33,9 @@ def grayscale_image(image):
 
 def normalize_image(image):
     return image / 255.0
+
+def hist_equalize(image):
+    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8,8))
+    cl1 = clahe.apply(image)
+
+    return cl1
