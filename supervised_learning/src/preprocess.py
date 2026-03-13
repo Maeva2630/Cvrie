@@ -1,0 +1,28 @@
+##
+## EPITECH PROJECT, 2025
+## G-AIA-400-MPL-4-1-cvrie-1
+## File description:
+## preprocess.py
+##
+
+import numpy as np
+from sklearn.datasets import make_classification
+from imblearn.over_sampling import RandomOverSampler
+from imblearn.under_sampling import RandomUnderSampler
+from collections import Counter
+
+import cv2
+
+def resize_image(path):
+    image = cv2.imread(path)
+
+    height, width = image.shape[:2]
+    size = min(height, width)
+    x = (width - size) // 2
+    y = (height - size) // 2
+
+    cropped = image[y:y + size, x:x + size]
+
+    return cv2.resize(cropped, (128, 128))
+
+
