@@ -43,8 +43,12 @@ def remove_noise(image):
 
 
 def preprocess_image(path):
-    image = resize_image(path)
-    image = grayscale_image(image)
-    image = normalize_image(image)
-    image = hist_equalize(image)
+    image = cv2.imread(path)
 
+    image = resize_image(image)
+    image = grayscale_image(image)
+    image = hist_equalize(image)
+    image = remove_noise(image)
+    image = normalize_image(image)
+
+    return image
