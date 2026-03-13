@@ -14,9 +14,7 @@ from collections import Counter
 import cv2
 
 
-def resize_image(path):
-    image = cv2.imread(path)
-
+def resize_image(image):
     height, width = image.shape[:2]
     size = min(height, width)
     x = (width - size) // 2
@@ -29,3 +27,24 @@ def resize_image(path):
 
 def grayscale_image(image):
     return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+
+def normalize_image(image):
+    return image / 255.0
+
+def hist_equalize(image):
+    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8,8))
+    cl1 = clahe.apply(image)
+
+    return cl1
+
+def remove_noise(image):
+    return cv2.GaussianBlur(image, (3,3), 0)
+
+
+def preprocess_image(path):
+    image = resize_image(path)
+    image = grayscale_image(image)
+    image = normalize_image(image)
+    image = hist_equalize(image)
+
