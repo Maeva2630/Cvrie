@@ -6,6 +6,7 @@
 ##
 
 import numpy as np
+import os
 from sklearn.datasets import make_classification
 from imblearn.over_sampling import RandomOverSampler
 from imblearn.under_sampling import RandomUnderSampler
@@ -49,6 +50,32 @@ def preprocess_image(path):
     image = grayscale_image(image)
     image = hist_equalize(image)
     image = remove_noise(image)
-    image = normalize_image(image)
 
     return image
+
+def preprocess_dataset(source_dir, output_dir):
+
+    if (os.path.isdir(output_dir)):
+        print("The dataset has already been preprocessed.")
+        return
+    else:
+        print("Preprocessing of the dataset in progress.")
+        os.makedirs(output_dir, exist_ok=True)
+
+    for dir_name, _, file_list in os.walk(source_dir):
+        for file in file_list:
+            if not file.lower().endswith(".jpg"):
+                continue
+
+            src_path = os.path.join(dir_name, file)
+
+            rel_dir = os.path.relpath(dir_name, source_dir)
+            dst_dir = os.path.join(output_dir, rel_dir)
+            os.makedirs(dst_dir, exist_ok=True)
+
+            dst_path = os.path.join(dst_dir, file)
+            new_image = preprocess_image(src_path)
+
+            ok = cv2.imwrite(dst_path, new_image)
+            if not ok:
+                print(f"Impossible de créer le fichier: {dst_path}")
