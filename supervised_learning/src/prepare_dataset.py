@@ -6,13 +6,20 @@ train_ratio = 0.7
 val_ratio = 0.15
 test_ratio = 0.15
 
-def split_dataset(source_dir, output_dir):
+def split_dataset(source_dir, output_dir, force_rebuild=False, random_state=42):
 
-    if (os.path.isdir(output_dir)):
-        print("The dataset has already been split.")
-        return
-    else:
-        print("Split of the dataset in progress.")
+    rng = random.Random(random_state)
+
+    if os.path.isdir(output_dir):
+        if not force_rebuild:
+            print("The dataset has already been split.")
+            print("Set force_rebuild=True to regenerate train/val/test splits.")
+            return
+
+        print("Existing split found. Rebuilding split dataset.")
+        shutil.rmtree(output_dir)
+
+    print("Split of the dataset in progress.")
 
     classes = os.listdir(source_dir)
 
@@ -20,7 +27,7 @@ def split_dataset(source_dir, output_dir):
         class_path = os.path.join(source_dir, cls)
         images = os.listdir(class_path)
 
-        random.shuffle(images)
+        rng.shuffle(images)
 
         train_end = int(len(images) * train_ratio)
         val_end = int(len(images) * (train_ratio + val_ratio))

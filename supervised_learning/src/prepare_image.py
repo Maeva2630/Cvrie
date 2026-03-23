@@ -12,8 +12,6 @@ def load_images(paths):
             continue
 
         img = normalize_image(img)
-        images.append(img)
+        images.append(img.reshape(-1))
 
-    images = np.array(images)
-
-    return images.reshape(images.shape[0], -1)
+    return np.asarray(images, dtype=np.float32)
