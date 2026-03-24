@@ -23,7 +23,7 @@ def resize_image(image):
 
     cropped = image[y:y + size, x:x + size]
 
-    return cv2.resize(cropped, (128, 128))
+    return cv2.resize(cropped, (64, 64))
 
 
 def grayscale_image(image):
@@ -78,4 +78,4 @@ def preprocess_dataset(source_dir, output_dir):
 
             ok = cv2.imwrite(dst_path, new_image)
             if not ok:
-                print(f"Impossible de créer le fichier: {dst_path}")
+                print(f"Directory creation failed: {dst_path}")
