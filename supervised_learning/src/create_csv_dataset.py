@@ -3,7 +3,7 @@ import os
 import csv
 
 
-def create_csv(source_dir):
+def create_csv(source_dir, overwrite=False):
     # --- Error Handling --- #
     if not os.path.exists(source_dir):
         print(F"Error: folder '{source_dir}' doesn't exist.")
@@ -25,8 +25,8 @@ def create_csv(source_dir):
         path = source_dir + '/' + folder + '/'
         filepath = path + folder + '_dataset.csv'
         
-        # Vérifier si le fichier existe déjà
-        if os.path.exists(filepath):
+        # Skip or regenerate CSV depending on overwrite option.
+        if os.path.exists(filepath) and not overwrite:
             print(f"Csv file '{filepath}' has already been created.")
             continue
         else:
