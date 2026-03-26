@@ -111,4 +111,4 @@ def preprocess_dataset(
 
             ok = cv2.imwrite(dst_path, new_image)
             if not ok:
-                print(f"Impossible de créer le fichier: {dst_path}")
+                print(f"Directory creation failed: {dst_path}")
