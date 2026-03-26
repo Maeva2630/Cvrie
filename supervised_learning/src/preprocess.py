@@ -7,23 +7,18 @@
 
 import numpy as np
 import os
-from sklearn.datasets import make_classification
-from imblearn.over_sampling import RandomOverSampler
-from imblearn.under_sampling import RandomUnderSampler
-from collections import Counter
 
 import cv2
 
+def resize_image(image, size=(64, 64)):
+    # height, width = image.shape[:2]
+    # size = min(height, width)
+    # x = (width - size) // 2
+    # y = (height - size) // 2
 
-def resize_image(image):
-    height, width = image.shape[:2]
-    size = min(height, width)
-    x = (width - size) // 2
-    y = (height - size) // 2
+    # cropped = image[y:y + size, x:x + size]
 
-    cropped = image[y:y + size, x:x + size]
-
-    return cv2.resize(cropped, (64, 64))
+    return cv2.resize(image, size)
 
 
 def grayscale_image(image):
@@ -31,36 +26,65 @@ def grayscale_image(image):
 
 
 def normalize_image(image):
-    return image / 255.0
+    return image.astype(np.float32) / 255.0
 
-def hist_equalize(image):
-    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8,8))
+def hist_equalize(image, clip_limit=2.0, tile_grid_size=(8, 8)):
+    clahe = cv2.createCLAHE(clipLimit=clip_limit, tileGridSize=tile_grid_size)
     cl1 = clahe.apply(image)
 
     return cl1
 
-def remove_noise(image):
-    return cv2.GaussianBlur(image, (3,3), 0)
+def remove_noise(image, kernel_size=(3, 3), sigma=0):
+    return cv2.GaussianBlur(image, kernel_size, sigma)
 
 
-def preprocess_image(path):
+def preprocess_image(
+    path,
+    image_size=(64, 64),
+    to_grayscale=False,
+    apply_blur=False,
+    blur_kernel_size=(3, 3),
+    apply_clahe=True,
+    clahe_clip_limit=2.0,
+    clahe_tile_grid_size=(8, 8),
+):
     image = cv2.imread(path)
+    if image is None:
+        raise ValueError(f"Unable to read image: {path}")
 
-    image = resize_image(image)
-    image = grayscale_image(image)
-    image = hist_equalize(image)
-    image = remove_noise(image)
+    image = resize_image(image, size=image_size)
+
+    if to_grayscale:
+        image = grayscale_image(image)
+
+    if apply_blur:
+        image = remove_noise(image, kernel_size=blur_kernel_size)
+
+    if apply_clahe:
+        if len(image.shape) == 3:
+            image = grayscale_image(image)
+        image = hist_equalize(
+            image,
+            clip_limit=clahe_clip_limit,
+            tile_grid_size=clahe_tile_grid_size,
+        )
 
     return image
 
-def preprocess_dataset(source_dir, output_dir):
 
-    if (os.path.isdir(output_dir)):
-        print("The dataset has already been preprocessed.")
-        return
-    else:
-        print("Preprocessing of the dataset in progress.")
-        os.makedirs(output_dir, exist_ok=True)
+def preprocess_dataset(
+    source_dir,
+    output_dir,
+    image_size=(64, 64),
+    to_grayscale=True,
+    apply_blur=True,
+    blur_kernel_size=(3, 3),
+    apply_clahe=True,
+    clahe_clip_limit=2.0,
+    clahe_tile_grid_size=(8, 8),
+):
+
+    os.makedirs(output_dir, exist_ok=True)
 
     for dir_name, _, file_list in os.walk(source_dir):
         for file in file_list:
@@ -74,7 +98,16 @@ def preprocess_dataset(source_dir, output_dir):
             os.makedirs(dst_dir, exist_ok=True)
 
             dst_path = os.path.join(dst_dir, file)
-            new_image = preprocess_image(src_path)
+            new_image = preprocess_image(
+                src_path,
+                image_size=image_size,
+                to_grayscale=to_grayscale,
+                apply_blur=apply_blur,
+                blur_kernel_size=blur_kernel_size,
+                apply_clahe=apply_clahe,
+                clahe_clip_limit=clahe_clip_limit,
+                clahe_tile_grid_size=clahe_tile_grid_size,
+            )
 
             ok = cv2.imwrite(dst_path, new_image)
             if not ok:
