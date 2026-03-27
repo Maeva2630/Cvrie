@@ -1,0 +1,21 @@
+Test with images resized to (96,96) and gray scaled.
+
+parameters:
+image_size=96, 96
+to_grayscale=True
+apply_blur=False
+blur_kernel_size=(3, 3)
+apply_clahe=False
+clahe_clip_limit=2.0
+clahe_tile_grid_size=(8, 8)
+
+overall results:
+Decision Tree=0.7364513734224202
+Random Forest=0.8693392724573126
+SVM=0.85003711952487
+
+after confidence filtering:
+Decision Tree=0.7251851851851852
+Random Forest=0.8659259259259259
+SVM=0.8451851851851852
+

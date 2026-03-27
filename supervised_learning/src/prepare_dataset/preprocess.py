@@ -5,19 +5,13 @@
 ## preprocess.py
 ##
 
-import numpy as np
 import os
 
 import cv2
+import numpy as np
+
 
 def resize_image(image, size=(64, 64)):
-    # height, width = image.shape[:2]
-    # size = min(height, width)
-    # x = (width - size) // 2
-    # y = (height - size) // 2
-
-    # cropped = image[y:y + size, x:x + size]
-
     return cv2.resize(image, size)
 
 
@@ -28,11 +22,13 @@ def grayscale_image(image):
 def normalize_image(image):
     return image.astype(np.float32) / 255.0
 
+
 def hist_equalize(image, clip_limit=2.0, tile_grid_size=(8, 8)):
     clahe = cv2.createCLAHE(clipLimit=clip_limit, tileGridSize=tile_grid_size)
     cl1 = clahe.apply(image)
 
     return cl1
+
 
 def remove_noise(image, kernel_size=(3, 3), sigma=0):
     return cv2.GaussianBlur(image, kernel_size, sigma)
