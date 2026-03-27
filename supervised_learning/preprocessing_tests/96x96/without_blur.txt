@@ -1,0 +1,20 @@
+Test with images resized to (96,96), gray scaled and equalized with a CLAHE.
+
+parameters:
+image_size=96, 96
+to_grayscale=True
+apply_blur=False
+blur_kernel_size=(3, 3)
+apply_clahe=True
+clahe_clip_limit=2.0
+clahe_tile_grid_size=(8, 8)
+
+overall results:
+Decision Tree=0.7159420289855073
+Random Forest=0.8434782608695652
+SVM=0.8557971014492753
+
+after confidence filtering:
+Decision Tree=0.7121771217712177
+Random Forest=0.8420664206642067
+SVM=0.8546125461254612

@@ -1,0 +1,20 @@
+Test with images resized to (96,96) blured with a Grussian blur.
+
+parameters:
+image_size=96, 96
+to_grayscale=False
+apply_blur=True
+blur_kernel_size=(3, 3)
+apply_clahe=False
+clahe_clip_limit=2.0
+clahe_tile_grid_size=(8, 8)
+
+overall results:
+Decision Tree=0.777536231884058
+Random Forest=0.881159420289855
+SVM=0.855072463768116
+
+after confidence filtering:
+Decision Tree=0.776706231454006
+Random Forest=0.8798219584569733
+SVM=0.8531157270029673
